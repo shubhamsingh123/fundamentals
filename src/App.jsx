@@ -1,4 +1,4 @@
-import { useState } from 'react'
+import { useEffect, useState } from 'react'
 
 function App() {
   const [count, setCount] = useState(0)
@@ -29,6 +29,17 @@ function Counter(){
       setCount(0);
       // console.log("Hello");
   }
+
+  useEffect(()=>{
+  const cleanup = setInterval(()=>{
+    setCount(count=>count +1);
+  } , 1000)
+
+  return ()=> clearInterval(cleanup)
+
+  } , []
+)
+ 
 
   return(
     <div>
